@@ -23,6 +23,8 @@ android {
         versionCode = 1
         versionName = "1.0"
 
+        manifestPlaceholders["appAuthRedirectScheme"] = "bookapp"
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField(
@@ -35,6 +37,18 @@ android {
             "String",
             "GATEWAY_API_KEY",
             "\"${localProperties["GATEWAY_API_KEY"]}\""
+        )
+
+        buildConfigField(
+            "String",
+            "COGNITO_DOMAIN",
+            "\"${localProperties["COGNITO_DOMAIN"]}\""
+        )
+
+        buildConfigField(
+            "String",
+            "COGNITO_CLIENT_ID",
+            "\"${localProperties["COGNITO_CLIENT_ID"]}\""
         )
     }
 
@@ -66,6 +80,7 @@ dependencies {
     ksp(libs.androidx.room3.compiler)
 
     implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation("net.openid:appauth:0.11.1")
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
 
